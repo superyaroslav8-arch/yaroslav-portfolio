@@ -1,4 +1,4 @@
-/* fun.js — goose, hack, day/night, quotes */
+/* fun.js — goose, hack, day/night */
 (function () {
   'use strict';
 
@@ -197,22 +197,6 @@
     gooseBtn.addEventListener('click', doHonk);
     gooseBtn.addEventListener('touchend', function(e){ e.preventDefault(); doHonk(e); }, {passive:false});
   }
-
-  document.querySelectorAll('.quote-mic').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var card = btn.closest('.quote-card');
-      if (!card) return;
-      var q = card.querySelector('blockquote');
-      var text = q ? q.textContent.replace(/[«»]/g, '').trim() : '';
-      if (!text) return;
-      playHonk(1.05);
-      showSpeech('Га… слушай!');
-      setTimeout(function () { speak(text, 1.05); }, 400);
-      banner('🎤 Гусь читает поговорку…', 2200);
-    });
-  });
 
   var reloadLocked = false;
   function lockReloadHard() {
