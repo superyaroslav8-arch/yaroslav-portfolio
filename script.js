@@ -196,7 +196,7 @@
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.about-card, .business-card, .skill-card, .quote-card, .gallery-item, .contact-item, .contact-cta').forEach(function (el) {
+    document.querySelectorAll('.about-card, .business-card, .skill-card, .gallery-item, .contact-item, .contact-cta').forEach(function (el) {
       el.classList.add('reveal');
       obs.observe(el);
     });
